@@ -1,6 +1,7 @@
 using FluentValidation;
 using FluentValidation.AspNetCore;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using OrderFlow.API.Middleware;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
@@ -88,6 +89,12 @@ var app = builder.Build();
 // -----------------------------------------------
 // 6. Middleware pipeline
 // -----------------------------------------------
+// -----------------------------------------------
+// Global Exception Middleware — must be FIRST
+// catches all unhandled exceptions in the pipeline
+// -----------------------------------------------
+app.UseMiddleware<GlobalExceptionMiddleware>();
+
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();

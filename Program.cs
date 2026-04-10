@@ -1,7 +1,10 @@
+using FluentValidation;
+using FluentValidation.AspNetCore;
 using Microsoft.EntityFrameworkCore;
 using OrderFlow.API.Data;
 using OrderFlow.API.Models;
 using OrderFlow.API.Repositories;
+using OrderFlow.API.Validators;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -24,6 +27,13 @@ builder.Services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+
+// -----------------------------------------------
+// 4. Register FluentValidation
+//    Scans all validators in the assembly automatically
+// -----------------------------------------------
+builder.Services.AddFluentValidationAutoValidation();
+builder.Services.AddValidatorsFromAssemblyContaining<CategoryValidator>();
 
 var app = builder.Build();
 
